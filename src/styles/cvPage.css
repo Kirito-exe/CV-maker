@@ -1,0 +1,27 @@
+.page {
+  margin: 1em;
+  border: 1px solid black;
+  width: 21cm;
+}
+.page h2 {
+  font-size: 5rem;
+  text-align: center;
+}
+.page header {
+  padding: 1em 0.5em;
+  background-color: #232730;
+  color: white;
+}
+.page header div {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  justify-content: center;
+}
+.page .about-me {
+  padding: 1em 1.5em;
+  font-size: 1.2rem;
+}
+.page .about-me h3 {
+  font-size: 2rem;
+}
