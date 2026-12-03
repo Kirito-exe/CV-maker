@@ -2,6 +2,7 @@
   margin: 1em;
   border: 1px solid black;
   width: 21cm;
+  height: 29.7cm;
 }
 .page h2 {
   font-size: 5rem;
@@ -19,21 +20,27 @@
   justify-content: center;
 }
 .page .about-me,
-.page .schl-info {
+.page .schl-info,
+.page .prof-info {
   padding: 1em 1.5em;
   font-size: 1.2rem;
 }
 .page h3 {
   font-size: 2rem;
 }
-.schl-item h4 {
+.schl-item h4,
+.prof-item h4 {
   display: flex;
   justify-content: space-between;
 }
-.schl-item {
-  line-height: 1.1;
+.schl-item,
+.prof-item {
+  line-height: 1.15;
   padding: 0.3em 0.7em;
 }
 .schl-item div {
   font-size: 0.9rem;
+}
+.prof-item h5 {
+  margin-bottom: 1em;
 }
