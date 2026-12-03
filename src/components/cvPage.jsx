@@ -23,7 +23,7 @@ export default function CvPage({details}){
             {details.eduExp.map(item=>{
                 return(
                     <div key={item.eduId} className="schl-item">
-                        <h4><span>{item.studyTitle}</span><span>{item.dateOfStudy}</span></h4>
+                        <h4><span>{item.studyTitle}</span><span>{item.dateOfStudy === format(new Date(),"yyyy-MM-dd") ? "Current" : item.endDate}</span></h4>
                         <div>{item.schlName}</div>
                     </div>
                 )
@@ -35,7 +35,7 @@ export default function CvPage({details}){
             {details.profExp.map(item=>{
                 return(
                     <div key={item.profId} className="prof-item">
-                        <h4><span>{item.posTitle}</span><span>{item.startDate} - {item.endDate === format(new Date(),"yyyy-MM-dd") ? "current" : item.endDate}</span></h4>
+                        <h4><span>{item.posTitle}</span><span>{item.startDate} - {item.endDate === format(new Date(),"yyyy-MM-dd") ? "Current" : item.endDate}</span></h4>
                         <h5>{item.compName}</h5>
                         <p>{item.resp}</p>
                     </div>

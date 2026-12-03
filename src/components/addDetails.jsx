@@ -13,6 +13,16 @@ export default function AddDetails({ details, setDetails }) {
     newObj.profExp.push({ profId: crypto.randomUUID() });
     setDetails(newObj);
   }
+  function onClickDeleteEdu(){
+    const newObj = {...details};
+    newObj.eduExp.pop();
+    setDetails(newObj);
+  }
+  function onClickDeleteProf(){
+    const newObj = {...details};
+    newObj.profExp.pop();
+    setDetails(newObj);
+  }
   return (
     <section className="sidebar">
       <GenInfo
@@ -33,7 +43,11 @@ export default function AddDetails({ details, setDetails }) {
             }}
           />
         ))}
-        <button onClick={onClickAddEdu}>Add Education experience</button>
+        <div className="buttons">
+          <button onClick={onClickAddEdu}>Add Education experience</button>
+          <button onClick={onClickDeleteEdu}>Delete last added</button>
+        </div>
+        
       </section>
       <section className="prof-info">
         <h2>Professional Experience</h2>
@@ -47,7 +61,10 @@ export default function AddDetails({ details, setDetails }) {
             }}
           />
         ))}
-        <button onClick={onClickAddProf}>Add more experience</button>
+        <div className="buttons">
+          <button onClick={onClickAddProf}>Add more experience</button>
+          <button onClick={onClickDeleteProf}>Delete last added</button>
+        </div>
       </section>
     </section>
   );
