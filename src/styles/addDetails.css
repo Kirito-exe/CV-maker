@@ -4,13 +4,17 @@
   color: white;
   width: 100%;
 }
-label {
+.sidebar label {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1em;
 }
-.text-area {
+.sidebar .text-area {
   flex-direction: column;
   align-items: stretch;
+}
+.sidebar .text-area textarea {
+  resize: vertical;
+  overflow: auto;
 }

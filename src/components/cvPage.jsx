@@ -16,5 +16,17 @@ export default function CvPage({details}){
                 {details.about}
             </p>
         </section>
+        <section className="schl-info">
+            <h3>Education</h3>
+            <hr/>
+            {details.eduExp.map(item=>{
+                return(
+                    <div key={item.eduId} className="schl-item">
+                        <h4><span>{item.studyTitle}</span><span>{item.dateOfStudy}</span></h4>
+                        <div>{item.schlName}</div>
+                    </div>
+                )
+            })}
+        </section>
     </section>)
 }

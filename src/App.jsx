@@ -8,7 +8,12 @@ function App() {
         phnNo:'',
         email:'',
         about:'',
-        eduExp:[],
+        eduExp:[{
+            eduId:crypto.randomUUID(),
+            schlName:"",
+            studyTitle:"",
+            dateOfStudy:"",
+        }],
         profExp:[],
     })
     console.log(details)
