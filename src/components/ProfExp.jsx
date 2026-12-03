@@ -1,3 +1,5 @@
+import { format } from "date-fns";
+
 export default function ProfExp({ details, exp, setDetails }) {
   function onSubmitHandler(e) {
     e.preventDefault();
@@ -27,11 +29,11 @@ export default function ProfExp({ details, exp, setDetails }) {
       </label>
       <label>
         From Date*:
-        <input type="date" name="startDate" required />
+        <input type="date" name="startDate" max={format(new Date(),"yyyy-MM-dd")} required />
       </label>
       <label>
         To Date*:
-        <input type="date" name="endDate" required />
+        <input type="date" name="endDate" max={format(new Date(),"yyyy-MM-dd")} required  />
       </label>
       <label className="text-area">
         Your basic responsibilties:
