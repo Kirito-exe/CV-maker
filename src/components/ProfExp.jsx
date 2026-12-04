@@ -5,7 +5,6 @@ export default function ProfExp({ details, exp, setDetails }) {
     e.preventDefault();
     const formData = new FormData(e.target);
     const newObj = { ...details };
-    console.log(newObj);
     newObj.profExp.forEach((item) => {
       if (item.profId === exp.profId) {
         item.compName = formData.get("compName");

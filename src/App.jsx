@@ -25,7 +25,6 @@ function App() {
         endDate:"2026-12-04",
     }],
   });
-  console.log(details);
   return (
     <main>
       <AddDetails

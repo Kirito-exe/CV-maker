@@ -10,7 +10,6 @@ export default function GenInfo({ details, setDetails }) {
       email: formData.get("email"),
       about: formData.get("about"),
     };
-    console.log(newDetails);
     setDetails(newDetails);
     form.reset();
   }

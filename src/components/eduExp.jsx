@@ -5,7 +5,6 @@ export default function EduExp({ exp, setDetails, details }) {
     e.preventDefault();
     const formData = new FormData(e.target);
     const newObj = { ...details };
-    console.log(newObj);
     newObj.eduExp.forEach((item) => {
       if (item.eduId === exp.eduId) {
         item.schlName = formData.get("schlName");
