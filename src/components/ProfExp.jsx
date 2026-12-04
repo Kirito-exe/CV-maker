@@ -17,10 +17,15 @@ export default function ProfExp({ details, exp, setDetails }) {
     });
     setDetails(newObj);
     e.target.querySelector("fieldset").disabled = true;
+    e.target.disabled = true;
+    const submit = e.target.querySelector("button[type='submit']")
+    submit.disabled = true;
   }
   function onEditClick(e){
     const form = e.target.parentNode.parentNode;
     form.querySelector("fieldset").disabled = false;
+    const submit = form.querySelector("button[type='submit']")
+    submit.disabled = false;
   }
   return (
     <form onSubmit={onSubmitHandler}>

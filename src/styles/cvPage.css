@@ -1,10 +1,13 @@
 .page {
   margin: 1em;
   border: 1px solid black;
-  width: 21cm;
-  height: 29.7cm;
+  width: 90%;
+  max-width: 21cm;
+  aspect-ratio: 21/29.7;
   align-self: flex-start;
   background-color: white;
+  container-type: inline-size;
+  container-name: pageSmall;
 }
 .page h2 {
   font-size: 5rem;

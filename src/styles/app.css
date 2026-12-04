@@ -16,6 +16,6 @@ body {
     grid-template-rows: min-content 1fr;
   }
   .page {
-    scale: 10%;
+    width: 100%;
   }
 }

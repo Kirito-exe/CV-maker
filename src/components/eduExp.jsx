@@ -15,10 +15,14 @@ export default function EduExp({ exp, setDetails, details }) {
     });
     setDetails(newObj);
     e.target.querySelector("fieldset").disabled = true;
+    const submit = e.target.querySelector("button[type='submit']")
+    submit.disabled = true;
   }
   function onEditClick(e){
     const form = e.target.parentNode.parentNode;
+    const submit = form.querySelector("button[type='submit']")
     form.querySelector("fieldset").disabled = false;
+    submit.disabled = false;
   }
   return (
     <form onSubmit={onSubmitHandler}>
