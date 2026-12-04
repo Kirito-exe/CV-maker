@@ -12,34 +12,54 @@ export default function ProfExp({ details, exp, setDetails }) {
         item.posTitle = formData.get("posTitle");
         item.resp = formData.get("resp");
         item.startDate = formData.get("startDate");
-        item.endDate = formData.get("endDate")
+        item.endDate = formData.get("endDate");
       }
     });
     setDetails(newObj);
+    e.target.querySelector("fieldset").disabled = true;
+  }
+  function onEditClick(e){
+    const form = e.target.parentNode.parentNode;
+    form.querySelector("fieldset").disabled = false;
   }
   return (
     <form onSubmit={onSubmitHandler}>
-      <label>
-        Company Name*:
-        <input type="text" name="compName" required />
-      </label>
-      <label>
-        Title of the position*:
-        <input type="text" name="posTitle" required />
-      </label>
-      <label>
-        From Date*:
-        <input type="date" name="startDate" max={format(new Date(),"yyyy-MM-dd")} required />
-      </label>
-      <label>
-        To Date*:
-        <input type="date" name="endDate" max={format(new Date(),"yyyy-MM-dd")} required  />
-      </label>
-      <label className="text-area">
-        Your basic responsibilties:
-        <textarea name="resp" rows={4} cols={20} />
-      </label>
-      <button type="submit">Submit</button>
+      <fieldset>
+        <label>
+          Company Name*:
+          <input type="text" name="compName" required />
+        </label>
+        <label>
+          Title of the position*:
+          <input type="text" name="posTitle" required />
+        </label>
+        <label>
+          From Date*:
+          <input
+            type="date"
+            name="startDate"
+            max={format(new Date(), "yyyy-MM-dd")}
+            required
+          />
+        </label>
+        <label>
+          To Date*:
+          <input
+            type="date"
+            name="endDate"
+            max={format(new Date(), "yyyy-MM-dd")}
+            required
+          />
+        </label>
+        <label className="text-area">
+          Your basic responsibilties:
+          <textarea name="resp" rows={4} cols={20} />
+        </label>
+      </fieldset>
+      <div className="buttons">
+        <button type="submit">Submit</button>
+        <button type="button" onClick={onEditClick}>Edit</button>
+      </div>
     </form>
   );
 }

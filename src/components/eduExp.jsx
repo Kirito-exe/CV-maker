@@ -1,9 +1,11 @@
+import { format } from "date-fns";
+
 export default function EduExp({ exp, setDetails, details }) {
   function onSubmitHandler(e) {
     e.preventDefault();
     const formData = new FormData(e.target);
     const newObj = { ...details };
-    console.log(newObj)
+    console.log(newObj);
     newObj.eduExp.forEach((item) => {
       if (item.eduId === exp.eduId) {
         item.schlName = formData.get("schlName");
@@ -11,23 +13,38 @@ export default function EduExp({ exp, setDetails, details }) {
         item.dateOfStudy = formData.get("dateOfStudy");
       }
     });
-    setDetails(newObj)
+    setDetails(newObj);
+    e.target.querySelector("fieldset").disabled = true;
+  }
+  function onEditClick(e){
+    const form = e.target.parentNode.parentNode;
+    form.querySelector("fieldset").disabled = false;
   }
   return (
     <form onSubmit={onSubmitHandler}>
-      <label>
-        School Name*:
-        <input type="text" name="schlName" required />
-      </label>
+      <fieldset>
         <label>
-            Title of Study*:
-        <input type="text" name="studyTitle" required />
+          School Name*:
+          <input type="text" name="schlName" required />
         </label>
-      <label>
-        Date of study*:
-        <input type="date" name="dateOfStudy" required />
-      </label>
-      <button type="submit">Submit</button>
+        <label>
+          Title of Study*:
+          <input type="text" name="studyTitle" required />
+        </label>
+        <label>
+          Date of study*:
+          <input
+            type="date"
+            name="dateOfStudy"
+            max={format(new Date(), "yyyy-MM-dd")}
+            required
+          />
+        </label>
+      </fieldset>
+      <div className="buttons">
+        <button type="submit">Submit</button>
+        <button type="button" onClick={onEditClick}>Edit</button>
+      </div>
     </form>
   );
 }

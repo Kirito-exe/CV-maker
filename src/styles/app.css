@@ -3,3 +3,6 @@ main {
   grid-template-columns: 1fr 2fr;
   justify-items: center;
 }
+fieldset {
+  border: none;
+}
