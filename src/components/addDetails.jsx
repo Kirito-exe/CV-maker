@@ -25,12 +25,18 @@ export default function AddDetails({ details, setDetails }) {
   }
   return (
     <section className="sidebar">
+      <header>
+        <h1>CV MAKER</h1>
+        <h4>Fields marked with * are required</h4>
+      </header>
+      <hr/>
       <GenInfo
         details={details}
         setDetails={(value) => {
           setDetails(value);
         }}
       />
+      <hr/>
       <section className="edu-info">
         <h2>Educational Information</h2>
         {details.eduExp.map((item) => (
@@ -44,11 +50,12 @@ export default function AddDetails({ details, setDetails }) {
           />
         ))}
         <div className="buttons">
-          <button onClick={onClickAddEdu}>Add Education experience</button>
+          <button onClick={onClickAddEdu}>Add Education</button>
           <button onClick={onClickDeleteEdu}>Delete last added</button>
         </div>
-        
+      
       </section>
+      <hr/>
       <section className="prof-info">
         <h2>Professional Experience</h2>
         {details.profExp.map((item) => (

@@ -29,26 +29,27 @@ export default function GenInfo({ details, setDetails }) {
       <h2>General Information</h2>
       <form onSubmit={onSubmitHandler}>
         <label>
-          Name*: <input name="name" type="text" required/>
+          Name*: <input name="name" type="text" placeholder="Your name" required/>
         </label>
         <label>
           Phone No*:
           <input
             name="phnNo"
             type="tel"
-            maxLength={10}
+            pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
             minLength={10}
+            placeholder="123-456-7890"
             required
           />
         </label>
         <label>
-          Email address*: <input name="email" type="email" required />
+          Email address*: <input name="email" type="email" placeholder="abc@xyz.com" required />
         </label>
         <label className="text-area">
           Something about urself:
-          <textarea name="about" rows={4} cols={20} />
+          <textarea name="about" rows={4} cols={20} placeholder="Describe your skills, your background and stuff"/>
         </label>
-        <div>
+        <div className="buttons">
           <button type="submit">Submit</button>
           <button type="button" onClick={onEditClick}>Edit</button>
         </div>

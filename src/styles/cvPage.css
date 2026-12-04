@@ -2,8 +2,9 @@
   margin: 1em;
   border: 1px solid black;
   width: 21cm;
-  min-height: 29.7cm;
-  align-self: center;
+  height: 29.7cm;
+  align-self: flex-start;
+  background-color: white;
 }
 .page h2 {
   font-size: 5rem;

@@ -25,11 +25,11 @@ export default function EduExp({ exp, setDetails, details }) {
       <fieldset>
         <label>
           School Name*:
-          <input type="text" name="schlName" required />
+          <input type="text" name="schlName" placeholder="Your school/College" required />
         </label>
         <label>
           Title of Study*:
-          <input type="text" name="studyTitle" required />
+          <input type="text" name="studyTitle" placeholder="Degree pursued" required />
         </label>
         <label>
           Date of study*:

@@ -1,14 +1,18 @@
 .sidebar {
-  padding: 1em;
+  padding: 1em clamp(1rem, 0.2074rem + 3.5227vw, 2.9375rem);
   background-color: #232730;
   color: white;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
 }
 .sidebar label {
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
   margin-bottom: 1em;
+  font-weight: bold;
 }
 .sidebar .text-area {
   flex-direction: column;
@@ -17,4 +21,73 @@
 .sidebar .text-area textarea {
   resize: vertical;
   overflow: auto;
+}
+.sidebar input,
+.sidebar textarea {
+  padding: 0.3em 0.5em;
+  border-radius: 5px;
+  font-weight: normal;
+  background-color: rgb(249, 249, 249);
+}
+.sidebar form .buttons {
+  display: flex;
+  width: 100%;
+  gap: 0.5em;
+}
+.sidebar form .buttons > * {
+  flex: 1;
+}
+.sidebar form {
+  margin-bottom: 1em;
+}
+.sidebar section > .buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.sidebar section > .buttons button {
+  padding: 0.5em 2em;
+  border-radius: 10px;
+  background-color: #232730;
+  color: white;
+  border: 2px solid white;
+  font-weight: bold;
+}
+.sidebar > section {
+  margin-bottom: 1em;
+}
+.sidebar input:invalid {
+  border: 1px solid red;
+}
+.sidebar input:valid {
+  border: 1px solid green;
+}
+.sidebar form button {
+  padding: 0.3em;
+  font-weight: bold;
+  border: none;
+  color: white;
+}
+.sidebar form .buttons button:nth-child(1) {
+  background-color: #04aa6d;
+}
+.sidebar form .buttons button:nth-child(2) {
+  background-color: #1a5cc7;
+}
+
+/* animations */
+button {
+  transition: all 0.2s ease-in-out;
+}
+button:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+.sidebar section > .buttons button:nth-child(1):hover {
+  background-color: green;
+  border-color: green;
+}
+.sidebar section > .buttons button:nth-child(2):hover {
+  background-color: rgb(205, 39, 39);
+  border-color: rgb(205, 39, 39);
 }

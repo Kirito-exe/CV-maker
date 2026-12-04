@@ -27,11 +27,11 @@ export default function ProfExp({ details, exp, setDetails }) {
       <fieldset>
         <label>
           Company Name*:
-          <input type="text" name="compName" required />
+          <input type="text" name="compName" placeholder="Company name" required />
         </label>
         <label>
           Title of the position*:
-          <input type="text" name="posTitle" required />
+          <input type="text" name="posTitle" placeholder="Position in company" required />
         </label>
         <label>
           From Date*:
@@ -53,7 +53,7 @@ export default function ProfExp({ details, exp, setDetails }) {
         </label>
         <label className="text-area">
           Your basic responsibilties:
-          <textarea name="resp" rows={4} cols={20} />
+          <textarea name="resp" rows={4} cols={20} placeholder="What was your job and what u achieved "/>
         </label>
       </fieldset>
       <div className="buttons">
